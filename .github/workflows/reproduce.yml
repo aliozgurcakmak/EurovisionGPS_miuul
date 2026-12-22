@@ -1,0 +1,21 @@
+name: Reproduce archived predictions
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m eurovision_gps --output outputs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eurovision-gps-reports
+          path: outputs/

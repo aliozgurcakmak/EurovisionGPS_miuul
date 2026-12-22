@@ -1,0 +1,45 @@
+{
+  "source": "archived GitHub Model.py (not the later Canva ensemble)",
+  "master_rows": 598,
+  "decision_tree_loyo_mean_accuracy": 0.7765358851380357,
+  "random_forest_loyo_mean_rmse": 76.49666666666667,
+  "training_confusion_matrix": [
+    [
+      127,
+      0
+    ],
+    [
+      2,
+      178
+    ]
+  ],
+  "training_classification_report": {
+    "0.0": {
+      "precision": 0.9844961240310077,
+      "recall": 1.0,
+      "f1-score": 0.9921875,
+      "support": 127.0
+    },
+    "1.0": {
+      "precision": 1.0,
+      "recall": 0.9888888888888889,
+      "f1-score": 0.994413407821229,
+      "support": 180.0
+    },
+    "accuracy": 0.993485342019544,
+    "macro avg": {
+      "precision": 0.9922480620155039,
+      "recall": 0.9944444444444445,
+      "f1-score": 0.9933004539106145,
+      "support": 307.0
+    },
+    "weighted avg": {
+      "precision": 0.9935863444688533,
+      "recall": 0.993485342019544,
+      "f1-score": 0.9934925925336195,
+      "support": 307.0
+    }
+  },
+  "training_r2": 0.9759997736085174,
+  "training_rmse": 18.50089880749265
+}
