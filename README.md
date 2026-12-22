@@ -146,3 +146,28 @@ features, separate jury and televote labels, clean country/stage keys,
 training-fold imputation, temporal cross-validation, and recovered CatBoost
 tuning settings. Those changes are intentionally not folded into this
 compatibility release, because they would alter its predictions.
+
+## 2025–2026 retrospective extension (v2)
+
+The compatibility pipeline above reproduces the archived GitHub model. The extension **does not overwrite that model or claim to recover the original presentation's fitted parameters**. It reconstructs the documented 2025 podium with a new CatBoost + Ridge combination, then independently compares model families using expanding-window validation.
+
+```bash
+python -m eurovision_gps.revision
+python -m eurovision_gps.network_update
+python -m eurovision_gps.benchmark
+python -m eurovision_gps.extended_report
+python -m unittest discover -s tests
+```
+
+- 2025 target: train through 2024; 2026 target: train through 2025. Final model fits through 2026 are for future inference and are not 2026 predictions.
+- 2025/26 official scoreboards are saved in `data/actual_2025.csv` and `data/actual_2026.csv`. See [data provenance](data/SOURCES_2025_2026.md).
+- All 2025/2026 voting breakdowns from the community JSON snapshots are reconciled against official rank, country, aggregate points and jury/public totals, including Rest of World; that entity is excluded from country affinity networks.
+- `outputs/revision/` contains 20 model configurations (six algorithms × three feature sets and two baselines), rolling validation, end-to-end predictions, comparisons, year-by-year network indicators, communities and KMeans diagnostics.
+- The 2025 presentation-like model is selected with a documented Sweden–Austria–France podium constraint and historical error as tie-breaker. This is a retrospective reconstruction, not an independent prospective test. The independently recommended models are chosen by earlier-year validation, not by actual 2025/26 target scores.
+- Point MAE/RMSE and rank MAE/Spearman for end-to-end final predictions use the intersection of predicted and actual finalists; finalist coverage is reported separately. Known-finalists experiments are separate from end-to-end predictions.
+- 2026 semi qualification-market snapshots were taken before their respective shows; the 2026 pre-final-field forecast uses April 14 winner market top 15 (remaining 20 tied at mean censored rank), May 4 fans. Conditional final uses known finalists and May 16 market snapshot: not an all-season prediction. No poll imputation is presented as actual data.
+- Historical source limitations include mismatched point sums in 2019 and 2022–24 and missing contestant-level split labels; check `historical_score_audit.csv`. Historical input snapshot timing is not verified. 2020 canceled. 2026 semi rules changed: totals combine jury and public, versus the televote-only 2025 semifinals.
+- The network is associative not causal. Communities calculated with seeded Louvain; labels are arbitrary and can move. KMeans diagnostics use pairwise voting features.
+- Model objects are generated locally by running the scripts. Never load untrusted pickle/joblib files.
+
+Detailed analysis: [2025–2026 evaluation](reports/evaluation_2025_2026.md).

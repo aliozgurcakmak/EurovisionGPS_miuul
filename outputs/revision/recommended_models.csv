@@ -1,0 +1,3 @@
+Year,SemiModel,SemiFeatures,Semi_Validation_Hits,FinalModel,FinalFeatures,Final_Validation_RankMAE,Final_Validation_MAE
+2025,Ridge,signals,9.0,RandomForest,signals_network,4.336153846153846,60.86240406344232
+2026,Ridge,signals,8.8,GradientBoosting,market_history,4.224615384615385,62.79504925619317

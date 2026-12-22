@@ -5,3 +5,5 @@ scikit-learn==1.8.0
 joblib==1.5.3
 threadpoolctl==3.6.0
 matplotlib==3.10.8
+catboost==1.2.10
+networkx==3.7
