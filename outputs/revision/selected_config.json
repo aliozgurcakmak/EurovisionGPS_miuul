@@ -1,0 +1,24 @@
+{
+  "config": [
+    [
+      "market_fan_history",
+      [
+        3,
+        120,
+        8
+      ]
+    ],
+    [
+      "market_history",
+      [
+        5,
+        240,
+        3
+      ]
+    ]
+  ],
+  "match_count": 605,
+  "historical_validation_share_mae_sum": 0.0392308518801405,
+  "weight_catboost": 0.6,
+  "weight_ridge": 0.4
+}
