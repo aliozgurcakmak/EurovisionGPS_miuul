@@ -171,3 +171,41 @@ python -m unittest discover -s tests
 - Model objects are generated locally by running the scripts. Never load untrusted pickle/joblib files.
 
 Detailed analysis: [2025–2026 evaluation](reports/evaluation_2025_2026.md).
+
+## Market v3 — dated odds and OGAE (2025/2026)
+
+The new, separate experiment preserves the archived pipeline and presentation
+reconstruction. It uses complete dated winner and qualification market tables
+for 2022–2026, published OGAE scores, raw historical vote results with reconciled
+jury/televote totals, odds momentum and lagged country performance.
+
+```bash
+python -m eurovision_gps.market_v3
+python -m eurovision_gps.market_diagnostics
+python -m unittest discover -s tests -v
+```
+
+The model selection is forward-only: 2025 uses 2023–24 validation folds,
+2026 uses 2023–25; each fold fits only earlier editions. The separate
+through-2026 configuration uses 2023–26 to prepare for a future unseen year.
+Early final forecasts use model-predicted qualifiers, not observed qualifiers.
+A later final forecast uses the published lineup before the jury voted.
+The 2023 complete early winner snapshot comes from March, not May.
+
+Compare market-only power, fitted market/OGAE power, logistic regression,
+ridge, random forest, CatBoost and ensembles across feature ablations. Report
+qualifiers, Brier score, rank/point MAE, RMSE, Spearman, top-k and jury/public
+errors. Point predictions allocate the announced contest point budgets, not
+winner probabilities. The fixed semi score model is separate from the
+qualification rank model.
+
+See [data provenance](data/market_v3/README.md), the
+[selected model configurations](outputs/market_v3/selected_models.csv),
+[test metrics](outputs/market_v3/test_metrics.csv), and
+[all candidate validation results](outputs/market_v3/candidate_validation.csv).
+The closed jury/public market archive and 2026 post-jury snapshots
+are explicitly **diagnostics only**; an exact cutoff is not verified for the
+former and the latter follow partial voting. Neither is used for selection.
+Results are retrospective research, not predictions actually issued in 2025/26.
+Do not interpret selection scores as future-year guarantees (few independent
+editions, market changes, and different voting rules).
